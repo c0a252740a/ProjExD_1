@@ -16,20 +16,27 @@ def main():
     kk_img = pg.transform.flip(kk_img, True, False) #反転_練習3
     kk_rct = kk_img.get_rect()
     kk_rct.center = 300, 200
+    xx = 0
+    yy = 0
     tmr = 0
 
     while True:
         for event in pg.event.get():
             if event.type == pg.QUIT: return
+
         key_lst = pg.key.get_pressed()  #練習10
         if key_lst[pg.K_UP]:
-            kk_rct.move_ip((0, -1))
-        if key_lst[pg.K_DOWN]:
-            kk_rct.move_ip((0, 1))
-        if key_lst[pg.K_RIGHT]:
-            kk_rct.move_ip((1, 0))
-        if key_lst[pg.K_LEFT]:
-            kk_rct.move_ip((-1, 0))
+            yy = -1
+        elif key_lst[pg.K_DOWN]:
+            yy = 1
+        elif key_lst[pg.K_RIGHT]:
+            xx = 1
+        elif key_lst[pg.K_LEFT]:
+            xx = -1
+        else:
+            xx = -1
+            yy = 0
+        kk_rct.move_ip((xx, yy))
         x=tmr%3200
         screen.blit(bg_img, [-x, 0]) #surface(背景画像)表示_練習2 tmr変数で背景移動_練習5
         screen.blit(bg2_img, [-x+1600, 0])
@@ -37,7 +44,7 @@ def main():
         screen.blit(kk_img, kk_rct) #練習4
         pg.display.update()
         tmr += 1        
-        clock.tick(200) #FPS200に変更_練習6
+        clock.tick(100) #FPS100に変更_練習6
 
 
 if __name__ == "__main__":
